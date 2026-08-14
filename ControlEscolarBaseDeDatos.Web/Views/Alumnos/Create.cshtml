@@ -1,0 +1,151 @@
+﻿@model ControlEscolarBaseDeDatos.Web.Models.CrearAlumnoDto
+
+@{
+    ViewData["Title"] = "Agregar Alumno";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Agregar Alumno</h2>
+            <p class="text-muted">Ingresa la información del alumno</p>
+        </div>
+
+        <a asp-controller="Alumnos"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Regresar
+        </a>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mb-4">@ViewBag.ErrorMessage</div>
+    }
+
+    <form asp-controller="Alumnos" asp-action="Create" method="post">
+
+        <!-- INFORMACIÓN ACADÉMICA -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-light fw-bold">Información académica</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Matricula" class="form-label">Matrícula</label>
+                        <input asp-for="Matricula" class="form-control" placeholder="Ej. 20260001" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdCarrera" class="form-label">Carrera</label>
+                        <select asp-for="IdCarrera" class="form-select" required>
+                            <option value="">Selecciona una carrera</option>
+                            @if (ViewBag.Carreras != null)
+                            {
+                                foreach (dynamic item in ViewBag.Carreras)
+                                {
+                                    <option value="@(item.IdCarrera ?? item.Id)">@(item.Nombre ?? item.NombreCarrera)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATOS PERSONALES -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-light fw-bold">Datos personales</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="Nombre" class="form-label">Nombre</label>
+                        <input asp-for="Nombre" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="ApellidoPaterno" class="form-label">Apellido paterno</label>
+                        <input asp-for="ApellidoPaterno" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="ApellidoMaterno" class="form-label">Apellido materno</label>
+                        <input asp-for="ApellidoMaterno" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdGenero" class="form-label">Género</label>
+                        <select asp-for="IdGenero" class="form-select" required>
+                            <option value="">Selecciona una opción</option>
+                            @if (ViewBag.Generos != null)
+                            {
+                                foreach (dynamic item in ViewBag.Generos)
+                                {
+                                    <option value="@(item.IdGenero ?? item.Id)">@(item.Nombre ?? item.Descripcion)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOMICILIO -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-light fw-bold">Domicilio</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="IdEstado" class="form-label">Estado</label>
+                        <select asp-for="IdEstado" class="form-select" required>
+                            <option value="">Selecciona un estado</option>
+                            @if (ViewBag.Estados != null)
+                            {
+                                foreach (dynamic item in ViewBag.Estados)
+                                {
+                                    <option value="@(item.IdEstado ?? item.Id)">@(item.Nombre ?? item.NombreEstado)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="IdMunicipio" class="form-label">Municipio</label>
+                        <select asp-for="IdMunicipio" class="form-select" required>
+                            <option value="">Selecciona un municipio</option>
+                            @if (ViewBag.Municipios != null)
+                            {
+                                foreach (dynamic item in ViewBag.Municipios)
+                                {
+                                    <option value="@(item.IdMunicipio ?? item.Id)">@(item.Nombre ?? item.NombreMunicipio)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="IdLocalidad" class="form-label">Localidad</label>
+                        <select asp-for="IdLocalidad" class="form-select" required>
+                            <option value="">Selecciona una localidad</option>
+                            @if (ViewBag.Localidades != null)
+                            {
+                                foreach (dynamic item in ViewBag.Localidades)
+                                {
+                                    <option value="@(item.IdLocalidad ?? item.Id)">@(item.Nombre ?? item.NombreLocalidad)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="d-flex justify-content-end gap-2 mb-5">
+            <a asp-controller="Alumnos" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary px-4">Guardar Alumno</button>
+        </div>
+
+    </form>
+
+</div>

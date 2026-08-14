@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ControlEscolarBaseDeDatos.Api/ControlEscolarBaseDeDatos.Api.csproj" />
+  <Project Path="ControlEscolarBaseDeDatos.Web/ControlEscolarBaseDeDatos.Web.csproj" />
+</Solution>
